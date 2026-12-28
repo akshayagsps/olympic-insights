@@ -1,0 +1,194 @@
+// Copy one calculation at a time into New Measure. All measures live in Metrics.
+
+// Medals from the source edition-and-delegation tally.
+Medals Awarded =
+COALESCE(SUM('Medal Tally'[Medals]), 0)
+
+// Historical delegation codes observed in athlete results.
+Countries Participated =
+COALESCE(DISTINCTCOUNT('Results'[NOC]), 0)
+
+// Unique result-listed athletes in the current selection.
+Athletes =
+COALESCE(DISTINCTCOUNT('Results'[Athlete ID]), 0)
+
+// Official tally for the selected NOC and editions.
+Medals Won =
+[Medals Awarded]
+
+// Official medals per 100 unique athletes in the same selection.
+Medal Efficiency =
+DIVIDE([Medals Won] * 100, CALCULATE([Athletes], REMOVEFILTERS('Medal Type')))
+
+// Medals credited to individual athletes. Each member of a medal-winning team is counted.
+Athlete Medals =
+COALESCE(CALCULATE(COUNTROWS('Results'), 'Results'[Medalled] = 1), 0)
+
+// Distinct athletes with at least one medal result.
+Medal-Winning Athletes =
+COALESCE(CALCULATE(DISTINCTCOUNT('Results'[Athlete ID]), 'Results'[Medalled] = 1), 0)
+
+// Result-listed athletes without a medal in the current selection.
+Non-Medalling Athletes =
+[Athletes] - [Medal-Winning Athletes]
+
+// Distinct canonical Games editions in which the athlete was listed.
+Olympic Appearances =
+COALESCE(DISTINCTCOUNT('Results'[Edition ID]), 0)
+
+// Counts an athlete once per Games edition. The same athlete can contribute in several editions.
+Athlete Appearances =
+COALESCE(COUNTROWS(SUMMARIZE('Results', 'Results'[Athlete ID], 'Results'[Edition ID])), 0)
+
+// Athlete medal records with a known age estimate.
+Medal Athlete Results =
+COALESCE(CALCULATE([Athlete Medals], FILTER('Results', NOT ISBLANK('Results'[Age]))), 0)
+
+// Distinct sport labels in event results.
+Sports =
+COALESCE(DISTINCTCOUNT('Events'[Sport]), 0)
+
+// Distinct edition-event records.
+Events =
+COALESCE(DISTINCTCOUNT('Events'[Event ID]), 0)
+
+// Distinct edition-event records documented in the source data.
+Events Held =
+[Events]
+
+// First observed medal-program appearance of a sport/event in its season.
+Events Debuting =
+COALESCE(CALCULATE([Events], 'Events'[Event Debut] = 1), 0)
+
+// Individual event medal records plus one medal per NOC/team event and medal colour.
+Event Medals =
+COALESCE(SUM('Event Awards'[Awards]), 0)
+
+// Canonical editions by the main host, with Stockholm Equestrian counted within 1956 Summer.
+Olympics Hosted =
+COALESCE(DISTINCTCOUNT('Editions'[Edition ID]), 0)
+
+// Official medals won by a delegation when it was an edition's primary host.
+Home Medals =
+COALESCE(CALCULATE([Medals Awarded], 'Medal Tally'[Is Host] = 1), 0)
+
+// Official medals won by a delegation when another NOC was primary host.
+Away Medals =
+COALESCE(CALCULATE([Medals Awarded], 'Medal Tally'[Is Host] = 0), 0)
+
+// Events across editions attributed to their primary host.
+Host Events =
+[Events Held]
+
+// Average known age, giving each athlete-edition one vote.
+Average Participant Age =
+VAR PersonGames = SUMMARIZE(
+    FILTER('Results', NOT ISBLANK('Results'[Age Days])),
+    'Results'[Athlete ID], 'Results'[Edition ID],
+    "AgeAtGames", MIN('Results'[Age Days])
+)
+RETURN AVERAGEX(PersonGames, DIVIDE([AgeAtGames], 365.2425))
+
+// Youngest known age among medal recipients in the view.
+Youngest Medal Winner =
+VAR MedalRows =
+    FILTER('Results', 'Results'[Medalled] = 1 && NOT ISBLANK('Results'[Age Days]))
+VAR Edge =
+    TOPN(1, MedalRows, 'Results'[Age Days], ASC, 'Results'[Athlete ID], ASC)
+RETURN
+    IF(
+        NOT ISEMPTY(Edge),
+        CONCATENATEX(
+            DISTINCT(SELECTCOLUMNS(Edge, "Label", RELATED('Athlete'[Athlete]) &
+                " (" & FORMAT('Results'[Age], "0") & " years)")),
+            [Label], ", "
+        )
+    )
+
+// Oldest known age among medal recipients in the view.
+Oldest Medal Winner =
+VAR MedalRows =
+    FILTER('Results', 'Results'[Medalled] = 1 && NOT ISBLANK('Results'[Age Days]))
+VAR Edge =
+    TOPN(1, MedalRows, 'Results'[Age Days], DESC, 'Results'[Athlete ID], ASC)
+RETURN
+    IF(
+        NOT ISEMPTY(Edge),
+        CONCATENATEX(
+            DISTINCT(SELECTCOLUMNS(Edge, "Label", RELATED('Athlete'[Athlete]) &
+                " (" & FORMAT('Results'[Age], "0") & " years)")),
+            [Label], ", "
+        )
+    )
+
+// Official medal rank with alphabetical ties.
+Country Medal Rank =
+VAR CurrentName = SELECTEDVALUE('Country'[Country])
+VAR ValueHere = [Medals Awarded]
+VAR Leaders =
+    TOPN(
+        10,
+        CALCULATETABLE(SUMMARIZE('Medal Tally', 'Country'[Country], "RankValue", [Medals Awarded]), ALLSELECTED('Country'[Country])),
+        [RankValue], DESC, 'Country'[Country], ASC
+    )
+RETURN
+    IF(
+        ValueHere > 0 && NOT ISBLANK(CurrentName) && CONTAINS(Leaders, 'Country'[Country], CurrentName),
+        1 + COUNTROWS(
+            FILTER(Leaders, [RankValue] > ValueHere || ([RankValue] = ValueHere && 'Country'[Country] < CurrentName))
+        )
+    )
+
+// Athlete-credit medal rank with alphabetical ties.
+Athlete Medal Rank =
+VAR CurrentName = SELECTEDVALUE('Athlete'[Athlete])
+VAR ValueHere = [Athlete Medals]
+VAR Leaders =
+    TOPN(
+        10,
+        CALCULATETABLE(SUMMARIZE('Results', 'Athlete'[Athlete], "RankValue", [Athlete Medals]), ALLSELECTED('Athlete'[Athlete]), 'Results'[Medalled] = 1),
+        [RankValue], DESC, 'Athlete'[Athlete], ASC
+    )
+RETURN
+    IF(
+        ValueHere > 0 && NOT ISBLANK(CurrentName) && CONTAINS(Leaders, 'Athlete'[Athlete], CurrentName),
+        1 + COUNTROWS(
+            FILTER(Leaders, [RankValue] > ValueHere || ([RankValue] = ValueHere && 'Athlete'[Athlete] < CurrentName))
+        )
+    )
+
+// Appearance rank with alphabetical ties.
+Athlete Appearance Rank =
+VAR CurrentName = SELECTEDVALUE('Athlete'[Athlete])
+VAR ValueHere = [Olympic Appearances]
+VAR Leaders =
+    TOPN(
+        10,
+        CALCULATETABLE(SUMMARIZE('Results', 'Athlete'[Athlete], "RankValue", [Olympic Appearances]), ALLSELECTED('Athlete'[Athlete])),
+        [RankValue], DESC, 'Athlete'[Athlete], ASC
+    )
+RETURN
+    IF(
+        ValueHere > 0 && NOT ISBLANK(CurrentName) && CONTAINS(Leaders, 'Athlete'[Athlete], CurrentName),
+        1 + COUNTROWS(
+            FILTER(Leaders, [RankValue] > ValueHere || ([RankValue] = ValueHere && 'Athlete'[Athlete] < CurrentName))
+        )
+    )
+
+// Event award rank with alphabetical ties.
+Sport Medal Rank =
+VAR CurrentName = SELECTEDVALUE('Sport'[Sport])
+VAR ValueHere = [Event Medals]
+VAR Leaders =
+    TOPN(
+        10,
+        CALCULATETABLE(SUMMARIZE('Event Awards', 'Sport'[Sport], "RankValue", [Event Medals]), ALLSELECTED('Sport'[Sport])),
+        [RankValue], DESC, 'Sport'[Sport], ASC
+    )
+RETURN
+    IF(
+        ValueHere > 0 && NOT ISBLANK(CurrentName) && CONTAINS(Leaders, 'Sport'[Sport], CurrentName),
+        1 + COUNTROWS(
+            FILTER(Leaders, [RankValue] > ValueHere || ([RankValue] = ValueHere && 'Sport'[Sport] < CurrentName))
+        )
+    )

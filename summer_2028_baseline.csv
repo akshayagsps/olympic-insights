@@ -1,0 +1,111 @@
+NOC,Country,Forecast Year,Latest Observed,Rolling Three Estimate,Baseline Medals
+USA,United States,2028,113,112.67,113
+CHN,People's Republic of China,2028,89,83.67,89
+ROC,Russian Olympic Committee,2028,71,23.67,71
+GBR,Great Britain,2028,64,65.33,64
+JPN,Japan,2028,58,45.67,58
+AUS,Australia,2028,46,36.67,46
+ITA,Italy,2028,40,32.0,40
+GER,Germany,2028,37,41.0,37
+NED,Netherlands,2028,36,25.0,36
+FRA,France,2028,33,36.67,33
+CAN,Canada,2028,24,21.33,24
+BRA,Brazil,2028,21,19.0,21
+HUN,Hungary,2028,20,17.67,20
+NZL,New Zealand,2028,20,17.0,20
+KOR,Republic of Korea,2028,20,23.67,20
+UKR,Ukraine,2028,19,16.33,19
+ESP,Spain,2028,17,18.0,17
+CUB,Cuba,2028,15,13.67,15
+POL,Poland,2028,14,12.0,14
+SUI,Switzerland,2028,13,8.0,13
+TUR,Türkiye,2028,13,8.0,13
+TPE,Chinese Taipei,2028,12,5.67,12
+CZE,Czechia,2028,11,10.67,11
+DEN,Denmark,2028,11,11.67,11
+KEN,Kenya,2028,10,12.0,10
+JAM,Jamaica,2028,9,11.0,9
+SRB,Serbia,2028,9,7.0,9
+SWE,Sweden,2028,9,9.33,9
+CRO,Croatia,2028,8,8.0,8
+GEO,Georgia,2028,8,7.0,8
+KAZ,Kazakhstan,2028,8,12.0,8
+NOR,Norway,2028,8,5.33,8
+AUT,Austria,2028,7,2.67,7
+AZE,Azerbaijan,2028,7,11.33,7
+BLR,Belarus,2028,7,8.67,7
+BEL,Belgium,2028,7,5.33,7
+IND,India,2028,7,5.0,7
+IRI,Islamic Republic of Iran,2028,7,9.33,7
+BUL,Bulgaria,2028,6,4.0,6
+EGY,Egypt,2028,6,4.33,6
+HKG,"Hong Kong, China",2028,6,2.33,6
+COL,Colombia,2028,5,7.33,5
+DOM,Dominican Republic,2028,5,2.67,5
+INA,Indonesia,2028,5,3.67,5
+SLO,Slovenia,2028,5,4.33,5
+UZB,Uzbekistan,2028,5,7.0,5
+ARM,Armenia,2028,4,3.33,4
+ETH,Ethiopia,2028,4,6.67,4
+GRE,Greece,2028,4,4.0,4
+IRL,Ireland,2028,4,4.0,4
+ISR,Israel,2028,4,2.0,4
+MEX,Mexico,2028,4,5.67,4
+MGL,Mongolia,2028,4,3.67,4
+PHI,Philippines,2028,4,1.67,4
+POR,Portugal,2028,4,2.0,4
+ROU,Romania,2028,4,5.0,4
+SVK,Slovakia,2028,4,4.0,4
+UGA,Uganda,2028,4,1.67,4
+VEN,Venezuela,2028,4,2.67,4
+ARG,Argentina,2028,3,3.67,3
+ECU,Ecuador,2028,3,1.0,3
+KGZ,Kyrgyzstan,2028,3,1.0,3
+QAT,Qatar,2028,3,2.0,3
+SMR,San Marino,2028,3,1.0,3
+RSA,South Africa,2028,3,6.33,3
+EST,Estonia,2028,2,1.67,2
+FIJ,Fiji,2028,2,1.0,2
+FIN,Finland,2028,2,2.0,2
+JOR,Jordan,2028,2,1.0,2
+KOS,Kosovo,2028,2,1.0,2
+LAT,Latvia,2028,2,1.33,2
+MAS,Malaysia,2028,2,3.0,2
+NGR,Nigeria,2028,2,1.0,2
+THA,Thailand,2028,2,4.0,2
+BAH,The Bahamas,2028,2,1.67,2
+TUN,Tunisia,2028,2,2.67,2
+BRN,Bahrain,2028,1,1.33,1
+BER,Bermuda,2028,1,0.33,1
+BOT,Botswana,2028,1,0.67,1
+BUR,Burkina Faso,2028,1,0.33,1
+CIV,Côte d'Ivoire,2028,1,1.0,1
+GHA,Ghana,2028,1,0.33,1
+GRN,Grenada,2028,1,1.0,1
+KSA,Kingdom of Saudi Arabia,2028,1,0.67,1
+KUW,Kuwait,2028,1,0.67,1
+LTU,Lithuania,2028,1,3.33,1
+MAR,Morocco,2028,1,1.0,1
+NAM,Namibia,2028,1,0.33,1
+MKD,North Macedonia,2028,1,0.33,1
+PUR,Puerto Rico,2028,1,1.33,1
+MDA,Republic of Moldova,2028,1,0.33,1
+SYR,Syrian Arab Republic,2028,1,0.33,1
+TKM,Turkmenistan,2028,1,0.33,1
+AFG,Afghanistan,2028,0,0.33,0
+ALG,Algeria,2028,0,1.0,0
+BDI,Burundi,2028,0,0.33,0
+CMR,Cameroon,2028,0,0.33,0
+CYP,Cyprus,2028,0,0.33,0
+PRK,Democratic People's Republic of Korea,2028,0,4.67,0
+GAB,Gabon,2028,0,0.33,0
+GUA,Guatemala,2028,0,0.33,0
+IOA,Independent Olympic Athletes,2028,0,0.67,0
+MNE,Montenegro,2028,0,0.33,0
+NIG,Niger,2028,0,0.33,0
+RUS,Russian Federation,2028,0,40.33,0
+SGP,Singapore,2028,0,1.0,0
+TJK,Tajikistan,2028,0,0.67,0
+TTO,Trinidad and Tobago,2028,0,1.67,0
+UAE,United Arab Emirates,2028,0,0.33,0
+VIE,Vietnam,2028,0,1.0,0
